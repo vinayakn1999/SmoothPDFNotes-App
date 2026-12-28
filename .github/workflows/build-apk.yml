@@ -18,6 +18,9 @@ jobs:
           ZIP_FILE=$(ls *.zip | head -n 1)
           echo "Found ZIP: $ZIP_FILE"
           unzip -o "$ZIP_FILE" -d extracted
+          SCREEN_FILE=$(find extracted -name 'PdfNotesScreen.kt' | head -n 1)
+          sed -i 's/^\([[:space:]]*\)onStrokeCommitted = onStrokeCommitted/\1this.onStrokeCommitted = onStrokeCommitted/' "$SCREEN_FILE"
+          sed -i 's/^\([[:space:]]*\)onStrokeErased = onStrokeErased/\1this.onStrokeErased = onStrokeErased/' "$SCREEN_FILE"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
